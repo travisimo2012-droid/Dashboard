@@ -1,0 +1,351 @@
+/* ----- Theme tokens ---------------------------------------------------- */
+:root {
+  --bg: #0e1014;
+  --bg-elev: #161922;
+  --bg-elev-2: #1c212d;
+  --border: #262b38;
+  --border-strong: #353c4d;
+  --text: #e6e9ef;
+  --text-muted: #8a91a3;
+  --text-faint: #5a6075;
+  --accent: #7c9cff;
+  --accent-soft: rgba(124, 156, 255, 0.12);
+  --good: #58c184;
+  --warn: #e3b15c;
+  --bad: #e36a6a;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ----- App shell ------------------------------------------------------- */
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.app-header .meta {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.app-main {
+  flex: 1;
+  padding: 24px;
+}
+
+/* ----- Dashboard grid -------------------------------------------------- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(220px, auto);
+  gap: 18px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.dashboard-grid .messages   { grid-column: span 4; grid-row: span 1; }
+.dashboard-grid .leads      { grid-column: span 4; grid-row: span 1; }
+.dashboard-grid .projects   { grid-column: span 4; grid-row: span 1; }
+.dashboard-grid .financials { grid-column: span 5; grid-row: span 1; }
+.dashboard-grid .ai         { grid-column: span 7; grid-row: span 2; }
+
+/* Top row of small cards: cap height so a long widget can't push the row
+   down. Internal .card-body has overflow:auto and will scroll. */
+.dashboard-grid .messages > .card,
+.dashboard-grid .leads > .card,
+.dashboard-grid .projects > .card { max-height: 480px; }
+
+@media (max-width: 1100px) {
+  .dashboard-grid .messages,
+  .dashboard-grid .leads,
+  .dashboard-grid .projects,
+  .dashboard-grid .financials { grid-column: span 6; }
+  .dashboard-grid .ai { grid-column: span 12; }
+}
+
+@media (max-width: 700px) {
+  .dashboard-grid > * { grid-column: span 12 !important; }
+}
+
+/* ----- Widget card ----------------------------------------------------- */
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.card-header .count {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.card-body {
+  padding: 12px 16px;
+  flex: 1;
+  overflow: auto;
+}
+
+/* ----- States ---------------------------------------------------------- */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 4px;
+}
+.skeleton-row {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--bg-elev-2) 0%, var(--border) 50%, var(--bg-elev-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+.skeleton-row.short { width: 40%; }
+.skeleton-row.medium { width: 70%; }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.error-state {
+  color: var(--bad);
+  font-size: 13px;
+  background: rgba(227, 106, 106, 0.08);
+  border: 1px solid rgba(227, 106, 106, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.empty-state {
+  color: var(--text-faint);
+  font-size: 13px;
+  text-align: center;
+  padding: 28px 12px;
+}
+
+/* ----- List item (used by messages/leads/projects) ---------------------- */
+.list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.list-item:last-child { border-bottom: none; }
+.list-item .row1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.list-item .title {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.list-item .meta {
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+.list-item .snippet {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}
+.tag.gmail  { background: rgba(124, 156, 255, 0.15); color: #a3b8ff; }
+.tag.slack  { background: rgba(124, 213, 168, 0.15); color: #8edcb1; }
+.tag.urgent { background: rgba(227, 106, 106, 0.18); color: #ff9b9b; }
+.tag.warn   { background: rgba(227, 177, 92, 0.18); color: #ffd189; }
+.tag.ok     { background: rgba(124, 213, 168, 0.15); color: #8edcb1; }
+
+/* ----- Financials specific --------------------------------------------- */
+.fin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  height: 100%;
+}
+.fin-section h3 {
+  margin: 0 0 8px 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+}
+.fin-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.fin-row:last-child { border-bottom: none; }
+.fin-row .amount { font-variant-numeric: tabular-nums; color: var(--text); }
+.fin-row .amount.outgoing { color: var(--bad); }
+.fin-row .amount.incoming { color: var(--good); }
+
+/* ----- AI Assistant ---------------------------------------------------- */
+.ai-card .card-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chat-msg {
+  max-width: 80%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border: 1px solid rgba(124, 156, 255, 0.3);
+  color: var(--text);
+}
+.chat-msg.assistant {
+  align-self: flex-start;
+  background: var(--bg-elev-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.chat-msg.error {
+  align-self: flex-start;
+  background: rgba(227, 106, 106, 0.08);
+  border: 1px solid rgba(227, 106, 106, 0.3);
+  color: #ff9b9b;
+}
+.chat-msg.thinking {
+  align-self: flex-start;
+  color: var(--text-muted);
+  font-style: italic;
+  background: transparent;
+  border: 1px dashed var(--border);
+}
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+.chat-form input {
+  flex: 1;
+  background: var(--bg-elev-2);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  outline: none;
+}
+.chat-form input:focus {
+  border-color: var(--accent);
+}
+.chat-form button {
+  background: var(--accent);
+  color: #0e1014;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.chat-traces {
+  font-size: 11px;
+  color: var(--text-faint);
+  border-top: 1px dashed var(--border);
+  padding: 8px 12px;
+  max-height: 80px;
+  overflow-y: auto;
+}
+.chat-traces .trace {
+  padding: 2px 0;
+}

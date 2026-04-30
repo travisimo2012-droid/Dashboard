@@ -1,0 +1,8 @@
+dueDate,counterparty,amount,currency,direction,notes
+2026-05-01,AWS,4200,USD,outgoing,Monthly cloud bill
+2026-05-03,Acme Corp,28000,USD,incoming,Q2 invoice payment
+2026-05-08,Office Lease - Northgate,12500,USD,outgoing,Monthly rent
+2026-05-12,Slack Technologies,890,USD,outgoing,Annual seats renewal
+2026-05-15,Globex Industries,15000,USD,incoming,Onboarding milestone
+2026-05-20,Anthropic,800,USD,outgoing,API usage
+2026-05-28,Payroll - May,68000,USD,outgoing,Bi-monthly payroll

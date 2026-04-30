@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# build output
+client/dist/
+client/build/
+server/dist/
+
+# env / secrets
+.env
+.env.local
+.env.*.local
+server/.env
+client/.env
+
+# Google Cloud service account keys (don't ever commit these)
+*-iam.gserviceaccount.json
+*service-account*.json
+dashboard-test-*.json
+gcp-key*.json
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

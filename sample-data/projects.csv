@@ -1,0 +1,7 @@
+name,owner,status,budgetStatus,qualityStatus,timelineStatus,dueDate,notes
+Acme Website Redesign,Sarah Chen,at_risk,at_risk,ok,off_track,2026-05-15,Vendor delivery slipped two weeks
+Q2 Mobile App Launch,Marcus Reed,off_track,off_track,at_risk,off_track,2026-06-30,Backend API not ready
+Internal Wiki Migration,Jenny Park,ok,ok,ok,ok,2026-07-01,On schedule
+Customer Portal v2,Marcus Reed,at_risk,ok,ok,at_risk,2026-05-22,Two engineers out sick
+HR Onboarding Flow,Jenny Park,off_track,ok,off_track,at_risk,2026-05-10,Compliance review blocking launch
+Q3 Marketing Campaign,Sarah Chen,ok,ok,ok,ok,2026-08-15,Kickoff complete
